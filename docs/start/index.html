@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A terminal and browser interface for local project-based agent sessions.">
+  <meta name="theme-color" content="#101419">
+  <meta property="og:title" content="Quickstart · Stavlos">
+  <meta property="og:description" content="A terminal and browser interface for local project-based agent sessions.">
+  <meta property="og:image" content="http://www.stavlos.ai/assets/channel.png">
+  <title>Quickstart · Stavlos</title>
+  <link rel="canonical" href="http://www.stavlos.ai/start/">
+  <link rel="icon" href="../assets/stavlos.svg">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/site.js" defer></script>
+
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="../" aria-label="Stavlos home"><img src="../assets/stavlos.svg" width="31" height="31" alt="">Stavlos</a>
+      <nav class="navigation" aria-label="Main navigation"><a href="../start/" aria-current="page">Quickstart</a><a href="../docs/">Docs</a><a href="https://github.com/nicodes/stavlos">GitHub</a></nav>
+    </div>
+  </header>
+  <main id="main">
+<div class="docs-layout wrap">
+  <aside class="on-page">
+    <nav aria-label="On this page">
+      <a href="#install">Install Stavlos</a>
+      <a href="#channel">Open a project channel</a>
+      <a href="#provider">Connect a provider and choose a model</a>
+    </nav>
+  </aside>
+  <article class="article">
+    <h1 class="visually-hidden">Quickstart</h1>
+<section>
+  <h2 id="install">Install Stavlos</h2>
+<p>The shell installer verifies the release archive and installs the Linux x86-64 or arm64 binary in <code>~/.local/bin</code>. Add that directory to your <code>PATH</code> if your terminal cannot find the command.</p><div class="listing"><div class="command-bar"><span class="terminal-prompt" aria-hidden="true">$</span><code>curl -fsSL https://raw.githubusercontent.com/nicodes/stavlos/main/install.sh | sh</code><button type="button" class="copy" data-copy aria-label="Copy install Stavlos command" title="Copy" hidden></button></div></div><div class="listing"><div class="command-bar"><span class="terminal-prompt" aria-hidden="true">$</span><code>stavlos --version</code><button type="button" class="copy" data-copy aria-label="Copy check the version command" title="Copy" hidden></button></div></div>
+</section><section>
+  <h2 id="channel">Open a project channel</h2>
+<p>Start the terminal UI in your project. For a new channel tied to a specific directory, use <code>stavlos new --dir /absolute/project</code>. Review any project trust prompt before enabling its local configuration.</p><div class="listing"><div class="listing-bar"><strong><span class="terminal-icon" aria-hidden="true"></span>Terminal</strong><button type="button" class="copy" data-copy aria-label="Copy commands" title="Copy" hidden></button></div><pre tabindex="0"><code>cd path/to/project
+stavlos</code></pre></div><figure class="output"><figcaption class="command-bar"><span class="terminal-prompt" aria-hidden="true">$</span><code>stavlos</code><button type="button" class="copy" data-copy aria-label="Copy open the terminal interface command" title="Copy" hidden></button></figcaption><img src="../assets/channel.png" width="900" height="500" alt="Stavlos terminal with channel navigation, the main agent, pending permissions, and the message composer." loading="lazy"></figure>
+</section><section>
+  <h2 id="provider">Connect a provider and choose a model</h2>
+<p>Type <code>/providers</code> in the composer and press Enter. Choose a provider, then follow its sign-in steps. Return to the channel and use <code>/models</code> to set the active agent’s model.</p><figure class="output"><figcaption class="command-bar"><span class="terminal-prompt" aria-hidden="true">$</span><code>/providers</code><button type="button" class="copy" data-copy aria-label="Copy open the terminal provider picker command" title="Copy" hidden></button></figcaption><img src="../assets/providers.png" width="900" height="500" alt="The provider picker opened inside an empty Stavlos channel." loading="lazy"></figure><p>Send a message with Enter. Use <code>@name</code> at the start of a message to address a particular agent. Review tool and directory permission requests in the channel.</p>
+</section>
+
+  </article>
+</div>
+  </main>
+</body>
+</html>

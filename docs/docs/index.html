@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A terminal and browser interface for local project-based agent sessions.">
+  <meta name="theme-color" content="#101419">
+  <meta property="og:title" content="Docs · Stavlos">
+  <meta property="og:description" content="A terminal and browser interface for local project-based agent sessions.">
+  <meta property="og:image" content="http://www.stavlos.ai/assets/channel.png">
+  <title>Docs · Stavlos</title>
+  <link rel="canonical" href="http://www.stavlos.ai/docs/">
+  <link rel="icon" href="../assets/stavlos.svg">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/site.js" defer></script>
+
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="../" aria-label="Stavlos home"><img src="../assets/stavlos.svg" width="31" height="31" alt="">Stavlos</a>
+      <nav class="navigation" aria-label="Main navigation"><a href="../start/">Quickstart</a><a href="../docs/" aria-current="page">Docs</a><a href="https://github.com/nicodes/stavlos">GitHub</a></nav>
+    </div>
+  </header>
+  <main id="main">
+<div class="docs-layout wrap">
+  <aside class="on-page">
+    <nav aria-label="On this page">
+      <details open><summary>Setup</summary><div class="on-page-subsections" role="group" aria-label="Setup topics"><a href="#setup">Review project trust</a>
+<a href="#configuration">Find the right configuration format</a>
+<a href="#skills">Organize agents and skills</a></div></details>
+      <details open><summary>Usage</summary><div class="on-page-subsections" role="group" aria-label="Usage topics"><a href="#usage">Navigate the terminal</a>
+<a href="#permissions">Work in a channel</a>
+<a href="#browser">Open the browser UI</a></div></details>
+      <details open><summary>Testing</summary><div class="on-page-subsections" role="group" aria-label="Testing topics"><a href="#testing">Inspect without starting a model call</a>
+<a href="#source">Verify a source build</a></div></details>
+      <details open><summary>Architecture</summary><div class="on-page-subsections" role="group" aria-label="Architecture topics"><a href="#architecture">How clients reach the local runtime</a></div></details>
+      <details open><summary>Examples</summary><div class="on-page-subsections" role="group" aria-label="Examples topics"><a href="#examples">Use a separate channel for a task</a>
+<a href="#resume">Return to an existing channel</a></div></details>
+    </nav>
+  </aside>
+  <article class="article">
+    <h1 class="visually-hidden">Docs</h1>
+<section>
+  <h2 id="setup">Setup</h2>
+<div class="docs-sections">
+<section>
+  <h3 id="trust">Review project trust</h3>
+<p>Review project configuration, agent definitions, and skill packages before you trust the directory. An update to the project’s trusted inputs can require a fresh approval. User configuration and credentials live in your private Stavlos directories.</p><p>Use <code>STAVLOS_CONFIG_DIR</code>, <code>STAVLOS_DATA_DIR</code>, <code>STAVLOS_CACHE_DIR</code>, and <code>STAVLOS_SOCKET</code> when you want to run a separate instance with its own directories and socket.</p>
+</section>
+<section>
+  <h3 id="configuration">Find the right configuration format</h3>
+<p>Check <code>stavlos --version</code> before editing configuration. The v0.1.1 release uses <code>.stavlos/stavlos.json</code>. The current source checkout uses <code>.stavlos/stavlos.toml</code>, with <code>.stavlos/stavlos.local.toml</code> for local project overrides.</p><p>Follow the <a href="https://github.com/nicodes/stavlos/releases/tag/v0.1.1">release instructions</a> for installed v0.1.1. Follow the <a href="https://github.com/nicodes/stavlos#project-configuration">source configuration guide</a> when building from main. Review the new trust snapshot after a format conversion.</p>
+</section>
+<section>
+  <h3 id="skills">Organize agents and skills</h3>
+<p>Agent definitions are Markdown files with YAML frontmatter under the neighboring <code>agents/</code> directory. Shared project skills live in <code>.agents/skills/&lt;name&gt;/SKILL.md</code>. User skills can live under <code>~/.agents/skills/</code>. Project skills are enabled with project trust.</p>
+</section>
+</div>
+</section><section>
+  <h2 id="usage">Usage</h2>
+<div class="docs-sections">
+<section>
+  <h3 id="navigation">Navigate the terminal</h3>
+<p>Tab moves focus between panes, Shift+Tab moves back, and Enter selects or submits. Escape dismisses the current view. Type <code>/help</code> to toggle keyboard hints. Use <code>/channels</code> to switch channels.</p><figure class="output"><figcaption class="command-bar"><span class="terminal-prompt" aria-hidden="true">$</span><code>/help</code><button type="button" class="copy" data-copy aria-label="Copy toggle keyboard hints in the terminal UI command" title="Copy" hidden></button></figcaption><img src="../assets/help.png" width="900" height="500" alt="The Stavlos channel with keyboard hints expanded at the bottom." loading="lazy"></figure>
+</section>
+<section>
+  <h3 id="permissions">Work in a channel</h3>
+<p>Unaddressed messages go to the main agent. Address an agent directly with <code>@name</code>. Read the pending request before approving any permission. The sidebar brings questions and permissions into view without losing the conversation.</p>
+</section>
+<section>
+  <h3 id="browser">Open the browser UI</h3>
+<p>Use the terminal to open the browser companion. Use the printed link only in your own browser if you request it with <code>--print</code>. Closing the browser UI with the <code>off</code> command ends its sessions.</p><div class="listing"><div class="listing-bar"><strong><span class="terminal-icon" aria-hidden="true"></span>Terminal</strong><button type="button" class="copy" data-copy aria-label="Copy commands" title="Copy" hidden></button></div><pre tabindex="0"><code>stavlos web status
+stavlos web on
+stavlos web open</code></pre></div><div class="listing"><div class="command-bar"><span class="terminal-prompt" aria-hidden="true">$</span><code>stavlos web off</code><button type="button" class="copy" data-copy aria-label="Copy turn off the browser UI command" title="Copy" hidden></button></div></div>
+</section>
+</div>
+</section><section>
+  <h2 id="testing">Testing</h2>
+<div class="docs-sections">
+<section>
+  <h3 id="inspect">Inspect without starting a model call</h3>
+<p>Check runtime status and list channels without sending a message. Machine-oriented commands return a versioned JSON result on stdout and diagnostics on stderr.</p><div class="listing"><div class="listing-bar"><strong><span class="terminal-icon" aria-hidden="true"></span>Terminal</strong><button type="button" class="copy" data-copy aria-label="Copy commands" title="Copy" hidden></button></div><pre tabindex="0"><code>stavlos --json status
+stavlos --json channels</code></pre></div>
+</section>
+<section>
+  <h3 id="source">Verify a source build</h3>
+<p>Run the checked-in Mise tasks from the source checkout. The test suite checks the packaged terminal and browser flows, runtime behavior, and the native artifacts.</p><div class="listing"><div class="listing-bar"><strong><span class="terminal-icon" aria-hidden="true"></span>Terminal</strong><button type="button" class="copy" data-copy aria-label="Copy commands" title="Copy" hidden></button></div><pre tabindex="0"><code>mise run setup
+mise run build
+mise run test</code></pre></div>
+</section>
+</div>
+</section><section>
+  <h2 id="architecture">Architecture</h2>
+<div class="docs-sections">
+<section>
+  <h3 id="owner">How clients reach the local runtime</h3>
+<figure class="diagram"><figcaption>A channel message</figcaption><ol class="flow"><li><strong>Terminal or browser</strong><span>Select a channel and recipient</span></li><li class="focus-node"><strong>Local owner</strong><span>Admit and route the message</span></li><li><strong>Agent</strong><span>Use the selected model provider</span></li><li><strong>Channel history</strong><span>Record responses and requests</span></li></ol></figure><p>The Rust owner manages the agent runtime and channel state. Ratatui provides the terminal interface. Axum serves the browser companion with scoped requests and its own sign-in sessions. Credentials and event history stay in the local private data directory.</p>
+</section>
+</div>
+</section><section>
+  <h2 id="examples">Examples</h2>
+<div class="docs-sections">
+<section>
+  <h3 id="project">Use a separate channel for a task</h3>
+<figure class="output"><figcaption class="command-bar"><span class="terminal-prompt" aria-hidden="true">$</span><code>stavlos new --dir /absolute/project</code><button type="button" class="copy" data-copy aria-label="Copy open a project channel command" title="Copy" hidden></button></figcaption><img src="../assets/channel.png" width="900" height="500" alt="Stavlos terminal with channel navigation, the main agent, pending permissions, and the message composer." loading="lazy"></figure><p>After choosing a provider and model, try “Summarize the project’s test commands from its README.” Use the same channel for follow-up questions about the result.</p>
+</section>
+<section>
+  <h3 id="resume">Return to an existing channel</h3>
+<p>List channels, then open one by its name or ID. Quote a name prefixed with <code>#</code> so your shell treats it as an argument.</p><div class="listing"><div class="listing-bar"><strong><span class="terminal-icon" aria-hidden="true"></span>Terminal</strong><button type="button" class="copy" data-copy aria-label="Copy commands" title="Copy" hidden></button></div><pre tabindex="0"><code>stavlos channels
+stavlos open &#x27;#demo-project&#x27;</code></pre></div>
+</section>
+</div>
+</section>
+
+  </article>
+</div>
+  </main>
+</body>
+</html>
