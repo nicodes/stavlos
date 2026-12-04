@@ -61,21 +61,21 @@ jobs:
     steps:
       - name: Prepare
         timeout-minutes: 20
-        uses: nicodes/cookbook/prepare@c931d5e38af1b21a11ebd71ad4c6f8254c24c112
+        uses: nicodes/cookbook/prepare@5eaf180c50cea7acdf59c688e09edf2efc044230
         with:
-          cookbook-ref: ${{ inputs.cookbook || 'c931d5e38af1b21a11ebd71ad4c6f8254c24c112' }}
+          cookbook-ref: ${{ inputs.cookbook || '5eaf180c50cea7acdf59c688e09edf2efc044230' }}
           source: ${{ inputs.source || github.sha }}
           target: ${{ matrix.target }}
       - name: Build
         timeout-minutes: ${{ matrix.timeout_minutes }}
-        uses: nicodes/cookbook/build@c931d5e38af1b21a11ebd71ad4c6f8254c24c112
+        uses: nicodes/cookbook/build@5eaf180c50cea7acdf59c688e09edf2efc044230
       - name: Test
         timeout-minutes: ${{ matrix.timeout_minutes }}
-        uses: nicodes/cookbook/test@c931d5e38af1b21a11ebd71ad4c6f8254c24c112
+        uses: nicodes/cookbook/test@5eaf180c50cea7acdf59c688e09edf2efc044230
       - name: Finish
         if: always()
         timeout-minutes: 5
-        uses: nicodes/cookbook/finish@c931d5e38af1b21a11ebd71ad4c6f8254c24c112
+        uses: nicodes/cookbook/finish@5eaf180c50cea7acdf59c688e09edf2efc044230
         with:
           status: ${{ job.status }}
           entry: ${{ matrix.id }}

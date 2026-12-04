@@ -21,19 +21,19 @@ jobs:
     steps:
       - name: Prepare
         timeout-minutes: 20
-        uses: nicodes/cookbook/prepare@c931d5e38af1b21a11ebd71ad4c6f8254c24c112
+        uses: nicodes/cookbook/prepare@5eaf180c50cea7acdf59c688e09edf2efc044230
         with:
-          cookbook-ref: c931d5e38af1b21a11ebd71ad4c6f8254c24c112
+          cookbook-ref: 5eaf180c50cea7acdf59c688e09edf2efc044230
           source: ${{ github.sha }}
           advisories: run
           target: x86_64-unknown-linux-musl
       - name: Audit
         timeout-minutes: 45
-        uses: nicodes/cookbook/security@c931d5e38af1b21a11ebd71ad4c6f8254c24c112
+        uses: nicodes/cookbook/security@5eaf180c50cea7acdf59c688e09edf2efc044230
       - name: Finish
         if: always()
         timeout-minutes: 5
-        uses: nicodes/cookbook/finish@c931d5e38af1b21a11ebd71ad4c6f8254c24c112
+        uses: nicodes/cookbook/finish@5eaf180c50cea7acdf59c688e09edf2efc044230
         with:
           status: ${{ job.status }}
       - name: Report failure
