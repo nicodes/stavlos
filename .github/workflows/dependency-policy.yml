@@ -18,7 +18,7 @@ jobs:
       (github.event_name != 'pull_request_target' || github.event.pull_request.draft == false) &&
       (github.event_name != 'workflow_run' || (github.event.workflow_run.event == 'pull_request' &&
       !startsWith(github.event.workflow_run.display_title, 'Build and test · Draft PR #')))
-    uses: nicodes/cookbook/.github/workflows/dependency-policy.yml@5eaf180c50cea7acdf59c688e09edf2efc044230
+    uses: nicodes/cookbook/.github/workflows/dependency-policy.yml@9f1459a777fe0b7cc6ec6aebb5e8a20dbdf6a933
     permissions:
       contents: write
       pull-requests: read
@@ -26,5 +26,5 @@ jobs:
       checks: read
       statuses: read
     with:
-      cookbook-ref: 5eaf180c50cea7acdf59c688e09edf2efc044230
+      cookbook-ref: 9f1459a777fe0b7cc6ec6aebb5e8a20dbdf6a933
       runner: ubuntu-24.04
