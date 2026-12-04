@@ -11,7 +11,7 @@ exclude = ["crates/api"]
 
 [dependencies]
 toml = "=1.2.1"
-toml_edit = { version = "=0.23.10", features = ["serde"] }
+toml_edit = { version = "=0.25.19", features = ["serde"] }
 anyhow = "1"
 base64 = "0.22"
 cap-std = "4.0.3"
