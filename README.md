@@ -1,4 +1,4 @@
-<!-- Generated from private documentation source. Do not edit directly. Source SHA256: fc7e46f38896d12042e8bd502eeab9e77444c292c0efbba91ccad3715f31ac07 -->
+<!-- Generated from private documentation source. Do not edit directly. Source SHA256: 17e273424d460df8d1f00ad81804a7495c16eec04feec6c7d9cc1dfa030bb32a -->
 
 # stavlos
 
@@ -57,7 +57,7 @@ This creates the native discovery files from the tracked functional inputs. Run 
 
 ## Contributor verification
 
-`mise.toml` pins contributor SDKs. The canonical generated task block in root `mise.toml` selects an immutable shared cookbook revision and binds it to `cookbook.toml`.
+`mise.toml` declares contributor tasks, and `mise.lock` records the pinned tools. The repository uses a pinned Akros release for policy checks and packaging.
 
 ```sh
 mise run help
@@ -68,11 +68,11 @@ mise run test
 
 `mise run help` works offline before setup. `mise run setup` explicitly prepares pinned SDKs, locked dependencies and declared fixtures. `mise run build` compiles and packages the native outputs, then validates their source and artifact identity. `mise run test` runs the implemented checks against those current-source outputs. Run build again after changing source; tests do not install tools or build missing shipping artifacts.
 
-Use `mise run fmt` to apply formatting, `mise run test:lint`, `mise run test:unit`, `mise run test:security` or `mise run test:integration` to select a group. This recipe has no separate development service; run the verified native CLI directly. `mise run clean` removes declared generated outputs. Build and test evidence stays in `.artifacts/verification`.
+Use `mise run fmt` to apply formatting, `mise run test:lint`, `mise run test:unit`, `mise run test:security` or `mise run test:integration` to select a group. Run the verified native CLI directly during development. `mise run clean` removes declared generated outputs. Build receipts are `.artifacts/build/source.sha256` and `.artifacts/build/executable.sha256`. Archives are under `dist/`.
 
 Build prepares the SolidJS export, Rust API, runtime discovery files and embedded CLI. The verified executable is `.artifacts/build/stavlos`. The CLI, owner daemon, agent runtime and Ratatui terminal interface remain in Rust; the browser API and OAuth callback remain under `crates/api/`. Linux x86_64 and arm64 archives retain static linking, exact source/version/platform checks and packaged browser sign-in and PTY assertions. The existing `.stavlos/` discovery and trust boundaries remain unchanged.
 
-The gate retains strict compiler/build validation, native unit tests, shell/workflow checks, UI tests, installer refusal checks, terminal restoration, browser-session boundaries, bundle verification and dependency scans. Both build and test retain their own source and output evidence. Provider calls remain explicitly selected product operations.
+The gate retains strict compiler/build validation, native unit tests, shell/workflow checks, UI tests, installer refusal checks, terminal restoration, browser-session boundaries, bundle verification and dependency scans. The integration checks verify the build receipts before running against the executable. Provider calls remain explicitly selected product operations.
 
 ## Machine commands and configuration
 

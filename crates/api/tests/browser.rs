@@ -535,12 +535,21 @@ async fn input_operation_outlives_its_caller_and_restart_never_replays_uncertain
 #[tokio::test]
 async fn public_health_and_readiness_follow_the_daemon_lifecycle() {
     let fixture = Fixture::new().await;
-    for path in ["/healthz", "/readyz"] {
-        let response = fixture.request("GET", path, &[], "").await;
+    for (path, status) in [("/healthz", "ok"), ("/readyz", "ready")] {
+        let response = fixture
+            .request("GET", path, &[("x-request-id", "client-value")], "")
+            .await;
         assert_eq!(response.status(), 200);
-        assert!(response.headers().contains_key("x-request-id"));
+        let id = response.headers()["x-request-id"].to_str().unwrap();
+        assert_eq!(id.len(), 32);
+        assert!(id.bytes().all(|byte| byte.is_ascii_hexdigit()));
+        assert_eq!(
+            response.headers()["access-control-expose-headers"],
+            "x-request-id"
+        );
         let value: Value =
             serde_json::from_slice(&to_bytes(response.into_body(), 65536).await.unwrap()).unwrap();
+        assert_eq!(value["status"], status);
         assert!(value["revision"].as_str().is_some_and(|v| !v.is_empty()));
         let head = fixture.request("HEAD", path, &[], "").await;
         assert_eq!(head.status(), 200);
@@ -555,5 +564,25 @@ async fn public_health_and_readiness_follow_the_daemon_lifecycle() {
         .to_owned();
     let value: Value =
         serde_json::from_slice(&to_bytes(response.into_body(), 65536).await.unwrap()).unwrap();
-    assert_eq!(value["error"]["request_id"], id);
+    assert_eq!(value["status"], "unready");
+    assert_eq!(
+        value["error"],
+        json!({
+            "code": "service_unavailable", "message": "Service Unavailable", "request_id": id,
+        })
+    );
+    let response = fixture.request("GET", "/api/session", &[], "").await;
+    assert_eq!(response.status(), 401);
+    let id = response.headers()["x-request-id"]
+        .to_str()
+        .unwrap()
+        .to_owned();
+    let value: Value =
+        serde_json::from_slice(&to_bytes(response.into_body(), 65536).await.unwrap()).unwrap();
+    assert_eq!(
+        value,
+        json!({"error": {
+            "code": "unauthenticated", "message": "Unauthorized", "request_id": id,
+        }})
+    );
 }
