@@ -66,7 +66,17 @@ run = [
 
 [tasks."test:unit"]
 description = "Run Cargo and UI unit checks"
-run = ["'cargo' 'test' '--locked' '--offline' '--manifest-path' 'Cargo.toml'", "'cargo' 'test' '--locked' '--offline' '--manifest-path' 'crates/api/Cargo.toml'", "cd 'app' && 'npm' 'run' 'test'"]
+run = [
+    '''
+api_build_dir=${CARGO_TARGET_DIR:-target}
+if test -n "${AKROS_RUST_TARGET:-}"; then
+    api_build_dir="$api_build_dir/$AKROS_RUST_TARGET"
+fi
+STAVLOS_TEST_API_BINARY="$api_build_dir/release/stavlos-api" cargo test --locked --offline --manifest-path Cargo.toml
+''',
+    "cargo test --locked --offline --manifest-path crates/api/Cargo.toml",
+    "cd 'app' && 'npm' 'run' 'test'",
+]
 
 [tasks."test:security"]
 description = "Check source and locked Rust and npm dependencies"
