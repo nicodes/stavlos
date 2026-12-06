@@ -1,175 +1,186 @@
-version: 2
 updates:
-- package-ecosystem: github-actions
-  directory: /
-  schedule:
-    interval: weekly
-    day: monday
-    time: "09:50"
-    timezone: Etc/UTC
-  open-pull-requests-limit: 5
-  cooldown:
+- cooldown:
     default-days: 3
+    exclude:
+    - nicodes/akros*
+  directories:
+  - /
+  - /.akros
   groups:
-    routine-updates:
+    akros:
       patterns:
-      - '*'
-      exclude-patterns:
-      - nicodes/tools/*
-      - nicodes/cicd/*
-      - nicodes/komizo-actions/*
-      - aviorstudio/gdam-actions/*
-      - '*clerk*'
-      - '*pocketbase*'
-      - '*crypto*'
-      - '*jsonwebtoken*'
-      - '*jose*'
-      - '*oauth*'
-      - '*openid*'
-      - '*passport*'
-      - '*bcrypt*'
-      - '*argon2*'
-      - '@noble/*'
-      - '*prisma*'
-      - '*drizzle*'
-      - '*migrate*'
-      update-types:
-      - minor
-      - patch
+      - nicodes/akros*
     managed-releases:
+      exclude-patterns:
+      - nicodes/akros*
       patterns:
-      - nicodes/tools/*
       - nicodes/cicd/*
       - nicodes/komizo-actions/*
       - aviorstudio/gdam-actions/*
       update-types:
       - minor
       - patch
-    security-fixes:
-      applies-to: security-updates
-      patterns:
-      - '*'
+    routine-updates:
       exclude-patterns:
-      - nicodes/tools/*
       - nicodes/cicd/*
       - nicodes/komizo-actions/*
       - aviorstudio/gdam-actions/*
-      - '*clerk*'
-      - '*pocketbase*'
-      - '*crypto*'
-      - '*jsonwebtoken*'
-      - '*jose*'
-      - '*oauth*'
-      - '*openid*'
-      - '*passport*'
-      - '*bcrypt*'
-      - '*argon2*'
-      - '@noble/*'
-      - '*prisma*'
-      - '*drizzle*'
-      - '*migrate*'
-- package-ecosystem: cargo
-  directory: /
-  schedule:
-    interval: weekly
-    day: monday
-    time: "09:50"
-    timezone: Etc/UTC
+      - "*clerk*"
+      - "*pocketbase*"
+      - "*crypto*"
+      - "*jsonwebtoken*"
+      - "*jose*"
+      - "*oauth*"
+      - "*openid*"
+      - "*passport*"
+      - "*bcrypt*"
+      - "*argon2*"
+      - "@noble/*"
+      - "*prisma*"
+      - "*drizzle*"
+      - "*migrate*"
+      - nicodes/akros*
+      patterns:
+      - "*"
+      update-types:
+      - minor
+      - patch
+    security-fixes:
+      applies-to: security-updates
+      exclude-patterns:
+      - nicodes/cicd/*
+      - nicodes/komizo-actions/*
+      - aviorstudio/gdam-actions/*
+      - "*clerk*"
+      - "*pocketbase*"
+      - "*crypto*"
+      - "*jsonwebtoken*"
+      - "*jose*"
+      - "*oauth*"
+      - "*openid*"
+      - "*passport*"
+      - "*bcrypt*"
+      - "*argon2*"
+      - "@noble/*"
+      - "*prisma*"
+      - "*drizzle*"
+      - "*migrate*"
+      - nicodes/akros*
+      patterns:
+      - "*"
   open-pull-requests-limit: 5
+  package-ecosystem: github-actions
+  schedule:
+    interval: daily
+- directory: /
   groups:
     routine-updates:
-      patterns: ['*']
-      update-types: [minor, patch]
+      patterns:
+      - "*"
+      update-types:
+      - minor
+      - patch
     security-fixes:
       applies-to: security-updates
-      patterns:
-      - '*'
       exclude-patterns:
-      - nicodes/tools/*
       - nicodes/cicd/*
       - nicodes/komizo-actions/*
       - aviorstudio/gdam-actions/*
-      - '*clerk*'
-      - '*pocketbase*'
-      - '*crypto*'
-      - '*jsonwebtoken*'
-      - '*jose*'
-      - '*oauth*'
-      - '*openid*'
-      - '*passport*'
-      - '*bcrypt*'
-      - '*argon2*'
-      - '@noble/*'
-      - '*prisma*'
-      - '*drizzle*'
-      - '*migrate*'
-- package-ecosystem: cargo
-  directory: /api
-  schedule:
-    interval: weekly
-    day: monday
-    time: "09:50"
-    timezone: Etc/UTC
+      - "*clerk*"
+      - "*pocketbase*"
+      - "*crypto*"
+      - "*jsonwebtoken*"
+      - "*jose*"
+      - "*oauth*"
+      - "*openid*"
+      - "*passport*"
+      - "*bcrypt*"
+      - "*argon2*"
+      - "@noble/*"
+      - "*prisma*"
+      - "*drizzle*"
+      - "*migrate*"
+      patterns:
+      - "*"
   open-pull-requests-limit: 5
+  package-ecosystem: cargo
+  schedule:
+    day: monday
+    interval: weekly
+    time: 09:50
+    timezone: Etc/UTC
+- directory: /api
   groups:
     routine-updates:
-      patterns: ['*']
-      update-types: [minor, patch]
+      patterns:
+      - "*"
+      update-types:
+      - minor
+      - patch
     security-fixes:
       applies-to: security-updates
-      patterns:
-      - '*'
       exclude-patterns:
-      - nicodes/tools/*
       - nicodes/cicd/*
       - nicodes/komizo-actions/*
       - aviorstudio/gdam-actions/*
-      - '*clerk*'
-      - '*pocketbase*'
-      - '*crypto*'
-      - '*jsonwebtoken*'
-      - '*jose*'
-      - '*oauth*'
-      - '*openid*'
-      - '*passport*'
-      - '*bcrypt*'
-      - '*argon2*'
-      - '@noble/*'
-      - '*prisma*'
-      - '*drizzle*'
-      - '*migrate*'
-- package-ecosystem: npm
-  directory: /app
-  schedule:
-    interval: weekly
-    day: monday
-    time: "09:50"
-    timezone: Etc/UTC
+      - "*clerk*"
+      - "*pocketbase*"
+      - "*crypto*"
+      - "*jsonwebtoken*"
+      - "*jose*"
+      - "*oauth*"
+      - "*openid*"
+      - "*passport*"
+      - "*bcrypt*"
+      - "*argon2*"
+      - "@noble/*"
+      - "*prisma*"
+      - "*drizzle*"
+      - "*migrate*"
+      patterns:
+      - "*"
   open-pull-requests-limit: 5
+  package-ecosystem: cargo
+  schedule:
+    day: monday
+    interval: weekly
+    time: 09:50
+    timezone: Etc/UTC
+- directory: /app
   groups:
     routine-updates:
-      patterns: ['*']
-      update-types: [minor, patch]
+      patterns:
+      - "*"
+      update-types:
+      - minor
+      - patch
     security-fixes:
       applies-to: security-updates
-      patterns:
-      - '*'
       exclude-patterns:
-      - nicodes/tools/*
       - nicodes/cicd/*
       - nicodes/komizo-actions/*
       - aviorstudio/gdam-actions/*
-      - '*clerk*'
-      - '*pocketbase*'
-      - '*crypto*'
-      - '*jsonwebtoken*'
-      - '*jose*'
-      - '*oauth*'
-      - '*openid*'
-      - '*passport*'
-      - '*bcrypt*'
-      - '*argon2*'
-      - '@noble/*'
-      - '*prisma*'
-      - '*drizzle*'
-      - '*migrate*'
+      - "*clerk*"
+      - "*pocketbase*"
+      - "*crypto*"
+      - "*jsonwebtoken*"
+      - "*jose*"
+      - "*oauth*"
+      - "*openid*"
+      - "*passport*"
+      - "*bcrypt*"
+      - "*argon2*"
+      - "@noble/*"
+      - "*prisma*"
+      - "*drizzle*"
+      - "*migrate*"
+      patterns:
+      - "*"
+  open-pull-requests-limit: 5
+  package-ecosystem: npm
+  schedule:
+    day: monday
+    interval: weekly
+    time: 09:50
+    timezone: Etc/UTC
+version: 2

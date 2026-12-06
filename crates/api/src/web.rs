@@ -3,17 +3,19 @@ use crate::{
     config::Config,
     database::Database,
     engine::Engine,
+    response::{UnreadyRevision, web_errors},
     rpc::{self, Client},
     static_files::Static,
 };
 use axum::{
-    Json, Router,
+    Extension, Json, Router,
     body::{Body, to_bytes},
     extract::{
-        Request, State, WebSocketUpgrade,
+        MatchedPath, Request, State, WebSocketUpgrade,
         ws::{Message, WebSocket},
     },
-    http::{HeaderMap, HeaderValue, Method, StatusCode},
+    http::{HeaderMap, HeaderName, HeaderValue, Method, StatusCode, header},
+    middleware::{Next, from_fn},
     response::{IntoResponse, Response},
 };
 use serde_json::{Value, json};
@@ -23,6 +25,28 @@ use std::{
     time::Duration,
 };
 use tokio::sync::{Semaphore, watch};
+use tower::ServiceBuilder;
+use tower_http::{
+    request_id::{MakeRequestId, PropagateRequestIdLayer, RequestId, SetRequestIdLayer},
+    sensitive_headers::{SetSensitiveRequestHeadersLayer, SetSensitiveResponseHeadersLayer},
+    trace::TraceLayer,
+};
+
+#[derive(Clone, Copy)]
+struct NewRequestId;
+
+impl MakeRequestId for NewRequestId {
+    fn make_request_id<B>(&mut self, _: &axum::http::Request<B>) -> Option<RequestId> {
+        let id = uuid::Uuid::new_v4().simple().to_string();
+        Some(RequestId::new(id.parse().expect("UUID is a header value")))
+    }
+}
+
+async fn remove_client_request_id(mut request: Request, next: Next) -> Response {
+    request.headers_mut().remove("x-request-id");
+    next.run(request).await
+}
+
 pub struct Web {
     pub config: Config,
     pub auth: Auth,
@@ -51,7 +75,42 @@ impl Web {
     pub fn router(self: &Arc<Self>) -> Router {
         Router::new()
             .fallback(handle)
-            .layer(axum::middleware::from_fn(httpcontract::observe))
+            .layer(
+                ServiceBuilder::new()
+                    .layer(from_fn(remove_client_request_id))
+                    .layer(SetSensitiveRequestHeadersLayer::new([
+                        header::AUTHORIZATION,
+                        header::COOKIE,
+                        header::SEC_WEBSOCKET_PROTOCOL,
+                        HeaderName::from_static("x-stavlos-key"),
+                    ]))
+                    .layer(SetRequestIdLayer::x_request_id(NewRequestId))
+                    .layer(
+                        TraceLayer::new_for_http()
+                            .make_span_with(|request: &Request| {
+                                let route = request
+                                    .extensions()
+                                    .get::<MatchedPath>()
+                                    .map_or("unmatched", MatchedPath::as_str);
+                                tracing::info_span!(target: "http_contract", "http_request",
+                                    request_id = header(request.headers(), "x-request-id"),
+                                    method = %request.method(), route)
+                            })
+                            .on_request(())
+                            .on_failure(())
+                            .on_response(
+                                |response: &Response, elapsed: Duration, _: &tracing::Span| {
+                                    tracing::info!(target: "http_contract",
+                                    request_id = header(response.headers(), "x-request-id"),
+                                    status = response.status().as_u16(),
+                                    duration_ms = elapsed.as_millis() as u64);
+                                },
+                            ),
+                    )
+                    .layer(PropagateRequestIdLayer::x_request_id())
+                    .layer(SetSensitiveResponseHeadersLayer::new([header::SET_COOKIE]))
+                    .layer(from_fn(web_errors)),
+            )
             .with_state(self.clone())
     }
 }
@@ -159,20 +218,12 @@ async fn dispatch(web: Arc<Web>, request: Request, host: &str) -> Response {
             let revision = option_env!("SOURCE_COMMIT")
                 .or(option_env!("COMMIT"))
                 .unwrap_or("development");
-            (
-                status,
-                httpcontract::health(
-                    if !ready {
-                        "unready"
-                    } else if path == "/healthz" {
-                        "ok"
-                    } else {
-                        "ready"
-                    },
-                    revision,
-                ),
-            )
-                .into_response()
+            if !ready {
+                (status, Extension(UnreadyRevision(revision))).into_response()
+            } else {
+                let state = if path == "/healthz" { "ok" } else { "ready" };
+                (status, Json(json!({"status": state, "revision": revision}))).into_response()
+            }
         };
     }
     let cookie = cookie(request.headers()).to_owned();

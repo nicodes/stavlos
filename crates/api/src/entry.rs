@@ -6,8 +6,17 @@ use crate::{
 };
 use std::time::Duration;
 use tokio::io::AsyncWriteExt;
+use tracing_subscriber::{Layer, filter::Targets, layer::SubscriberExt, util::SubscriberInitExt};
 pub async fn run() -> Result<()> {
-    httpcontract::init_logging();
+    let _ = tracing_subscriber::registry()
+        .with(
+            tracing_subscriber::fmt::layer()
+                .json()
+                .with_ansi(false)
+                .with_writer(std::io::stderr)
+                .with_filter(Targets::new().with_target("http_contract", tracing::Level::INFO)),
+        )
+        .try_init();
     let args: Vec<_> = std::env::args().skip(1).collect();
     if args.iter().any(|s| s == "--help" || s == "-h") {
         println!(
