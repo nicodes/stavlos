@@ -10,7 +10,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "solid-js": "^1.9.18"
+    "solid-js": "^2.0.4"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.5",
