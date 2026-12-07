@@ -109,7 +109,7 @@ updates:
     interval: weekly
     time: 09:50
     timezone: Etc/UTC
-- directory: /api
+- directory: /crates/api
   groups:
     routine-updates:
       patterns:
