@@ -29,7 +29,7 @@ sha2 = "0.10"
 subtle = "2"
 tokio = { version = "1", features = ["macros", "rt-multi-thread", "signal", "net", "sync", "time", "io-util", "io-std", "fs", "process"] }
 tower = { version = "0.5", features = ["util"] }
-tower-http = { version = "0.6.11", features = ["request-id", "sensitive-headers", "trace"] }
+tower-http = { version = "0.7.1", features = ["request-id", "sensitive-headers", "trace"] }
 tracing = "0.1.44"
 tracing-subscriber = { version = "0.3.23", features = ["json"] }
 uuid = { version = "1", features = ["v4"] }
